@@ -1,0 +1,2172 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170509">
+<title>Для Юляши — New Year Love Story</title>
+
+<style>
+:root {
+    --bg: #100407;
+    --wine: #350b15;
+    --red: #c52543;
+    --pink: #ff9aaf;
+    --gold: #e9bd89;
+    --white: #fff1ee;
+    --muted: #cba7af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 80% 10%, #570e20, transparent 40%),
+        radial-gradient(ellipse at 0% 50%, #350912, transparent 40%),
+        var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: #ad2348;
+    color: white;
+}
+
+.container {
+    width: min(1380px, 92%);
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* НАВИГАЦИЯ */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 0;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #9e1735;
+    box-shadow: 0 0 30px #d21e4755;
+    font-size: 24px;
+}
+
+.logo strong {
+    letter-spacing: 5px;
+    font-size: 15px;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.nav-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ГИРЛЯНДА */
+
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 50;
+    pointer-events: none;
+    border-top: 2px solid #69454b;
+}
+
+.bulb {
+    width: 9px;
+    height: 17px;
+    border-radius: 40% 40% 50% 50%;
+    background: var(--light);
+    box-shadow: 0 0 17px var(--light);
+    animation: blink 2s infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes blink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+/* ГЛАВНАЯ */
+
+.hero {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    min-height: 690px;
+    gap: 40px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(48px, 6vw, 95px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 em {
+    display: block;
+    font-weight: normal;
+    color: #ff9bad;
+    text-shadow: 0 0 60px #ed355755;
+}
+
+.apology {
+    margin: 24px 0;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 470px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.primary, .secondary {
+    padding: 17px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .25s;
+    color: white;
+}
+
+.primary {
+    background: linear-gradient(135deg, #ab1735, #e33b59);
+    border: 1px solid #ec627b;
+    box-shadow: 0 10px 40px #d31a3933;
+}
+
+.secondary {
+    background: #ffffff06;
+    border: 1px solid #ffffff25;
+}
+
+.primary:hover, .secondary:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.signature {
+    margin-top: 40px;
+    font-family: Georgia, serif;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* СЦЕНА САСКЕ */
+
+.scene {
+    height: 600px;
+    border-radius: 180px 180px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #dba3a34d;
+    background:
+        radial-gradient(circle at 50% 20%, #8e2436, transparent 46%),
+        linear-gradient(#320a18, #160710 80%);
+    box-shadow: 0 40px 100px #0008;
+    isolation: isolate;
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #e1b5b51f;
+    border-radius: 170px 170px 15px 15px;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.moon {
+    position: absolute;
+    width: 205px;
+    height: 205px;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 25%, #f8b5a4, #d74b60 65%, #9a1834);
+    box-shadow:
+        0 0 70px #ef415866,
+        0 0 140px #e2334822;
+}
+
+.moon::after {
+    content: "愛";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: serif;
+    color: #5b112819;
+    font-size: 110px;
+}
+
+.landscape {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+}
+
+/* ОТДЕЛЬНЫЙ БЛОК РЕПЛИК СПРАВА */
+
+.dialogue {
+    position: absolute;
+    right: 5%;
+    top: 39%;
+    width: 42%;
+    padding: 22px 18px;
+    background: linear-gradient(135deg, #360a16f5, #19070ef5);
+    border: 1px solid #c7798990;
+    border-radius: 5px 22px 22px 22px;
+    box-shadow: 0 15px 50px #0007;
+    z-index: 6;
+}
+
+.dialogue-name {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 10px;
+    margin-bottom: 13px;
+}
+
+#speech {
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 1.7vw, 23px);
+    line-height: 1.6;
+    min-height: 130px;
+    color: #ffe2e7;
+}
+
+.dialogue-next {
+    border: 0;
+    background: transparent;
+    color: var(--pink);
+    margin-top: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.scene-caption {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e5b3b0;
+    z-index: 8;
+}
+
+/* АНИМАЦИЯ САСКЕ */
+
+.character {
+    position: absolute;
+    left: 2%;
+    bottom: 35px;
+    width: 51%;
+    height: 70%;
+    z-index: 4;
+    animation: walking 9s ease-in-out infinite;
+    filter: drop-shadow(0 10px 15px #0008);
+}
+
+.character svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: bodyMotion 1s ease-in-out infinite;
+}
+
+@keyframes walking {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8%); }
+}
+
+@keyframes bodyMotion {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.leg-left, .leg-right {
+    transform-box: fill-box;
+    transform-origin: center top;
+}
+
+.leg-left {
+    animation: stepLeft 1s ease-in-out infinite;
+}
+
+.leg-right {
+    animation: stepRight 1s ease-in-out infinite;
+}
+
+@keyframes stepLeft {
+    0%,100% { transform: rotate(7deg); }
+    50% { transform: rotate(-7deg); }
+}
+
+@keyframes stepRight {
+    0%,100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+.cloak {
+    transform-origin: 150px 140px;
+    animation: wind 3s ease-in-out infinite;
+}
+
+@keyframes wind {
+    0%,100% { transform: skewX(0deg); }
+    50% { transform: skewX(-5deg); }
+}
+
+.sharingan {
+    animation: sharinganGlow 2s infinite alternate;
+}
+
+@keyframes sharinganGlow {
+    from { filter: drop-shadow(0 0 1px red); }
+    to { filter: drop-shadow(0 0 5px red); }
+}
+
+/* НОВОГОДНИЙ ТАЙМЕР */
+
+.countdown {
+    margin: 65px 0;
+    padding: 38px 28px;
+    border-top: 1px solid #ffffff19;
+    border-bottom: 1px solid #ffffff19;
+    text-align: center;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: normal;
+}
+
+.clock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 760px;
+    margin: 36px auto 10px;
+    gap: 15px;
+}
+
+.clock-item {
+    padding: 25px 8px;
+    border: 1px solid #ffffff19;
+    border-radius: 14px;
+    background: linear-gradient(#ffffff08, #ffffff02);
+}
+
+.clock-item strong {
+    display: block;
+    font-size: clamp(28px, 5vw, 60px);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    color: #ffd2d4;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-item small {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* НОВОГОДНИЕ КАРТОЧКИ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 80px;
+}
+
+.card {
+    padding: 35px 28px;
+    border: 1px solid #ffffff18;
+    background: linear-gradient(150deg, #370d19, #1a080d);
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #b9415c;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 23px;
+}
+
+.card h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 26px;
+    margin-bottom: 14px;
+    color: #ffd2d7;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* ИНТЕРАКТИВНАЯ ИГРА */
+
+.love-section {
+    position: relative;
+    text-align: center;
+    border: 1px solid #a34a6055;
+    background:
+        radial-gradient(ellipse at center, #5b1428, transparent 70%),
+        #240a12;
+    border-radius: 30px;
+    padding: 55px 20px 35px;
+    overflow: hidden;
+}
+
+.big-heart {
+    font-size: 75px;
+    color: #ff5279;
+    text-shadow: 0 0 40px #ff275e;
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    20% { transform: scale(1.15); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+}
+
+.love-section h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(29px, 5vw, 56px);
+    margin: 15px 0;
+}
+
+.love-section p {
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.button-zone {
+    width: min(650px, 100%);
+    height: 220px;
+    position: relative;
+    margin: 25px auto 0;
+}
+
+#yesBtn {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    padding: 18px 30px;
+    min-width: 210px;
+    border: 1px solid #ff7b99;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(135deg, #b91841, #f34d75);
+    box-shadow: 0 0 40px #f32d5355;
+    font-weight: bold;
+    z-index: 3;
+}
+
+#yesBtn:hover {
+    filter: brightness(1.25);
+}
+
+#noBtn {
+    position: absolute;
+    top: 100px;
+    left: calc(50% - 45px);
+    width: 90px;
+    padding: 12px;
+    border: 1px solid #ffffff25;
+    background: #ffffff0a;
+    border-radius: 30px;
+    color: #e4bbc5;
+    transition: left .14s, top .14s;
+    touch-action: manipulation;
+}
+
+#gameMessage {
+    color: var(--pink);
+    min-height: 30px;
+    font-size: 14px;
+}
+
+.skip-answer {
+    margin-top: 15px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+/* СЕКРЕТНОЕ ПИСЬМО */
+
+.letter {
+    max-width: 800px;
+    margin: 30px auto 0;
+    padding: 45px 30px;
+    background: #210911;
+    border: 1px solid #b65b6c66;
+    border-radius: 15px;
+    text-align: center;
+    animation: reveal .8s ease;
+}
+
+.letter[hidden] {
+    display: none;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 38px;
+    color: #ffc1cf;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 17px;
+    color: #eed0d6;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+.letter-symbol {
+    font-size: 60px;
+    color: #e64b69;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 65px 15px 40px;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* СНЕГ */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ВЗРЫВ СЕРДЕЧЕК */
+
+.flying-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    color: var(--heartColor);
+    animation: explode 1.8s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.3);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--dx)),
+                calc(-50% + var(--dy))
+            )
+            rotate(var(--rotate))
+            scale(1.4);
+    }
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 950px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 85px);
+    }
+
+    .hero-text {
+        padding: 15px 0;
+    }
+
+    .scene {
+        height: 590px;
+        max-width: 720px;
+        width: 100%;
+        margin: auto;
+    }
+
+    #speech {
+        font-size: 21px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .nav-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .logo strong {
+        letter-spacing: 2px;
+    }
+
+    .scene {
+        height: 470px;
+        border-radius: 95px 95px 16px 16px;
+    }
+
+    .scene::after {
+        border-radius: 85px 85px 10px 10px;
+    }
+
+    .moon {
+        width: 150px;
+        height: 150px;
+    }
+
+    .dialogue {
+        top: 36%;
+        right: 4%;
+        width: 44%;
+        padding: 15px 12px;
+    }
+
+    #speech {
+        font-size: 15px;
+        min-height: 120px;
+    }
+
+    .character {
+        width: 51%;
+        height: 68%;
+        bottom: 30px;
+    }
+
+    .clock {
+        gap: 7px;
+    }
+
+    .clock-item {
+        padding: 16px 3px;
+    }
+
+    .clock-item small {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .love-section {
+        padding: 35px 15px;
+    }
+
+    .hero {
+        gap: 25px;
+    }
+
+    .countdown {
+        padding: 25px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+
+<main class="container">
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">愛</div>
+
+            <div>
+                <strong>UCHIHA</strong>
+                <small>LOVE STORY</small>
+            </div>
+        </div>
+
+        <div class="nav-label">
+            WINTER EDITION / 2027
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <div class="eyebrow">
+                01 — Только для тебя
+            </div>
+
+            <h1>
+                Юляша,<br>
+                <em>я тебя очень люблю.</em>
+            </h1>
+
+            <div class="apology">
+                Прости меня...
+            </div>
+
+            <p class="description">
+                Среди миллионов людей в этом мире
+                именно ты стала для меня особенной.
+                Я хочу подарить тебе маленькое
+                новогоднее чудо и напомнить,
+                как сильно ты мне дорога.
+            </p>
+
+            <div class="actions">
+                <button class="primary" id="voiceBtn">
+                    ♡ Услышать признание
+                </button>
+
+                <button class="secondary" id="surpriseBtn">
+                    Открыть сюрприз ↓
+                </button>
+            </div>
+
+            <div class="signature">
+                С любовью, твой Максим.
+            </div>
+
+        </div>
+
+        <div class="scene">
+
+            <div class="moon"></div>
+
+            <!-- Японский зимний пейзаж -->
+
+            <svg class="landscape"
+                 viewBox="0 0 600 600"
+                 preserveAspectRatio="xMidYMax slice"
+                 aria-hidden="true">
+
+                <path d="M0 350 L90 220 L170 320
+                         L280 165 L400 340 L510 240
+                         L600 350 V600 H0Z"
+                      fill="#321321"/>
+
+                <path d="M160 300 L280 165 L345 260
+                         L300 235 L280 250 L255 220Z"
+                      fill="#dbb6c0" opacity=".65"/>
+
+                <path d="M0 410 Q130 340 280 410
+                         T600 370 V600 H0Z"
+                      fill="#190c16"/>
+
+                <!-- Японские ворота -->
+
+                <g transform="translate(420 260)"
+                   fill="#21090e" stroke="#722334">
+
+                    <path d="M-70 0 Q0 25 70 0 L65 17
+                             Q0 42 -65 17Z"/>
+
+                    <rect x="-52" y="23"
+                          width="12" height="130"/>
+
+                    <rect x="40" y="23"
+                          width="12" height="130"/>
+
+                    <rect x="-65" y="42"
+                          width="130" height="9"/>
+
+                </g>
+
+                <!-- Сосны -->
+
+                <g fill="#130810">
+
+                    <path d="M45 180 L5 280 H27
+                             L-15 345 H25 L-22 420
+                             H35 V480 H55 V420 H110
+                             L65 345 H95 L55 280 H85Z"/>
+
+                    <path d="M555 200 L520 290 H538
+                             L500 350 H530 L480 430
+                             H545 V490 H565 V430 H620
+                             L575 350 H600 L566 290 H585Z"/>
+
+                </g>
+
+                <!-- Снежная земля -->
+
+                <path d="M0 485 Q120 460 260 500
+                         T600 480 V600 H0Z"
+                      fill="#60404e"/>
+
+                <path d="M0 490 Q120 465 260 505
+                         T600 485 V515
+                         Q400 530 240 520
+                         T0 520Z"
+                      fill="#ac8996"/>
+
+                <!-- Фонари -->
+
+                <g transform="translate(60 400)">
+
+                    <rect x="-3" y="0" width="6"
+                          height="100" fill="#210e15"/>
+
+                    <rect x="-14" y="-10" width="28"
+                          height="42" rx="8"
+                          fill="#e36a4c"/>
+
+                    <rect x="-9" y="-4" width="18"
+                          height="30" rx="6"
+                          fill="#ffd29c"/>
+
+                    <path d="M-20 -10 L0 -24 L20 -10Z"
+                          fill="#240c13"/>
+
+                </g>
+
+                <g transform="translate(540 410)">
+
+                    <rect x="-3" y="0" width="6"
+                          height="100" fill="#210e15"/>
+
+                    <rect x="-14" y="-10" width="28"
+                          height="42" rx="8"
+                          fill="#e36a4c"/>
+
+                    <rect x="-9" y="-4" width="18"
+                          height="30" rx="6"
+                          fill="#ffd29c"/>
+
+                    <path d="M-20 -10 L0 -24 L20 -10Z"
+                          fill="#240c13"/>
+
+                </g>
+
+            </svg>
+
+            <!-- ДЕТАЛИЗИРОВАННЫЙ САСКЕ -->
+
+            <div class="character">
+
+                <svg viewBox="0 0 300 440"
+                     role="img"
+                     aria-label="Анимированный Саске Учиха">
+
+                    <defs>
+
+                        <linearGradient id="skin"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop stop-color="#ffe2cb"/>
+                            <stop offset=".5" stop-color="#e6bca9"/>
+                            <stop offset="1" stop-color="#ad7e7c"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="hair"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop stop-color="#50516d"/>
+                            <stop offset=".35" stop-color="#222337"/>
+                            <stop offset="1" stop-color="#080810"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="coat"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop stop-color="#585366"/>
+                            <stop offset=".5" stop-color="#282535"/>
+                            <stop offset="1" stop-color="#100e18"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="shirt"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop stop-color="#e9e5e9"/>
+                            <stop offset=".6" stop-color="#a8a2b9"/>
+                            <stop offset="1" stop-color="#5a566b"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="purple"
+                            x1="0" y1="0" x2="1" y2="1">
+
+                            <stop stop-color="#aa79cb"/>
+                            <stop offset=".5" stop-color="#64418d"/>
+                            <stop offset="1" stop-color="#332149"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="steel">
+
+                            <stop stop-color="#555a75"/>
+                            <stop offset=".5" stop-color="#e2e8fa"/>
+                            <stop offset="1" stop-color="#737b96"/>
+
+                        </linearGradient>
+
+                        <radialGradient id="eyeRed">
+
+                            <stop stop-color="#ff756c"/>
+                            <stop offset=".6" stop-color="#d6002c"/>
+                            <stop offset="1" stop-color="#6e0016"/>
+
+                        </radialGradient>
+
+                    </defs>
+
+                    <!-- Тень -->
+
+                    <ellipse cx="145" cy="425"
+                             rx="86" ry="12"
+                             fill="#10050b" opacity=".6"/>
+
+                    <!-- Катана -->
+
+                    <g transform="rotate(25 150 220)">
+
+                        <rect x="213" y="80"
+                              width="12" height="280"
+                              rx="5" fill="#12101b"
+                              stroke="#696174"/>
+
+                        <rect x="214" y="35"
+                              width="10" height="65"
+                              rx="3" fill="url(#steel)"/>
+
+                        <rect x="202" y="95"
+                              width="34" height="8"
+                              rx="3" fill="#795687"/>
+
+                        <path d="M215 45 L223 54
+                                 M215 60 L223 69
+                                 M215 75 L223 84"
+                              stroke="#2b2339" stroke-width="4"/>
+
+                    </g>
+
+                    <!-- Плащ -->
+
+                    <g class="cloak">
+
+                        <path d="M102 143 Q50 175 47 240
+                                 L22 350 L80 325 L110 367
+                                 L152 334 L221 366
+                                 Q200 250 208 170 L182 140Z"
+                              fill="url(#coat)"
+                              stroke="#100c18" stroke-width="3"/>
+
+                        <path d="M91 170 Q72 260 58 330
+                                 M192 180 Q175 265 205 340"
+                              fill="none" stroke="#888095"
+                              opacity=".35" stroke-width="3"/>
+
+                    </g>
+
+                    <!-- Левая нога -->
+
+                    <g class="leg-left">
+
+                        <path d="M101 270 L145 270
+                                 L140 347 L131 408
+                                 L99 408 L101 347Z"
+                              fill="url(#coat)"
+                              stroke="#14111c" stroke-width="3"/>
+
+                        <path d="M102 350 L136 350
+                                 L132 398 L99 398Z"
+                              fill="#454050"/>
+
+                        <path d="M98 398 L132 398
+                                 L139 418 L91 420Z"
+                              fill="#17131f"/>
+
+                        <path d="M94 419 L139 419"
+                              stroke="#858092" stroke-width="4"/>
+
+                    </g>
+
+                    <!-- Правая нога -->
+
+                    <g class="leg-right">
+
+                        <path d="M146 270 L189 270
+                                 L193 348 L191 409
+                                 L158 409 L154 347Z"
+                              fill="url(#coat)"
+                              stroke="#14111c" stroke-width="3"/>
+
+                        <path d="M158 350 L190 350
+                                 L191 398 L158 398Z"
+                              fill="#454050"/>
+
+                        <path d="M158 398 L191 398
+                                 L200 419 L153 420Z"
+                              fill="#17131f"/>
+
+                        <path d="M154 419 L200 419"
+                              stroke="#858092" stroke-width="4"/>
+
+                    </g>
+
+                    <!-- Руки -->
+
+                    <path d="M99 142 Q70 140 65 173
+                             L53 248 L74 262
+                             L102 190Z"
+                          fill="url(#shirt)"
+                          stroke="#393344" stroke-width="2"/>
+
+                    <path d="M188 142 Q217 145 222 175
+                             L236 245 L216 262
+                             L187 191Z"
+                          fill="url(#shirt)"
+                          stroke="#393344" stroke-width="2"/>
+
+                    <!-- Перчатки -->
+
+                    <path d="M54 226 L81 231 L75 260
+                             L51 255Z"
+                          fill="url(#coat)"/>
+
+                    <path d="M211 231 L236 225
+                             L240 256 L216 262Z"
+                          fill="url(#coat)"/>
+
+                    <!-- Кисти -->
+
+                    <path d="M53 255 Q43 267 52 280
+                             Q70 285 74 260Z"
+                          fill="url(#skin)"/>
+
+                    <path d="M217 258 Q217 282 233 280
+                             Q246 270 239 254Z"
+                          fill="url(#skin)"/>
+
+                    <!-- Шея -->
+
+                    <path d="M125 110 H164 L169 151
+                             H119Z"
+                          fill="url(#skin)"/>
+
+                    <!-- Одежда -->
+
+                    <path d="M99 139 L127 130
+                             L145 162 L167 130 L192 141
+                             L185 240 L102 240Z"
+                          fill="url(#shirt)"
+                          stroke="#4d4459" stroke-width="2"/>
+
+                    <!-- Высокий воротник -->
+
+                    <path d="M99 151 L92 111 L119 119
+                             L145 164 L125 178Z"
+                          fill="#aaa4b9"
+                          stroke="#50465e" stroke-width="2"/>
+
+                    <path d="M192 151 L198 111 L172 119
+                             L145 164 L165 178Z"
+                          fill="#c6bfd1"
+                          stroke="#50465e" stroke-width="2"/>
+
+                    <!-- Открытый ворот -->
+
+                    <path d="M125 154 L145 192
+                             L167 154 L145 164Z"
+                          fill="#ba918d"/>
+
+                    <path d="M145 192 V238"
+                          stroke="#6b6278" stroke-width="2"/>
+
+                    <!-- Пояс -->
+
+                    <path d="M101 227 H187 L194 274
+                             H95Z"
+                          fill="url(#coat)"/>
+
+                    <g fill="none"
+                       stroke="url(#purple)"
+                       stroke-width="13"
+                       stroke-linecap="round">
+
+                        <path d="M97 241 Q145 260 192 241"/>
+
+                        <path d="M97 253 Q145 272 192 253"/>
+
+                        <path d="M145 257 C91 216 85 290
+                                 145 266"/>
+
+                        <path d="M145 257 C202 215 214 290
+                                 145 266"/>
+
+                        <path d="M145 260 L126 300"/>
+
+                        <path d="M150 260 L174 300"/>
+
+                    </g>
+
+                    <ellipse cx="146" cy="260"
+                             rx="15" ry="12"
+                             fill="url(#purple)"/>
+
+                    <!-- Волосы сзади -->
+
+                    <path d="M78 80 L64 35 L91 42
+                             L82 8 L115 25 L139 2
+                             L155 22 L183 3 L186 29
+                             L224 15 L210 53 L238 65
+                             L212 91 L220 132
+                             L183 111 L109 128
+                             L69 120Z"
+                          fill="url(#hair)"
+                          stroke="#0c0b15" stroke-width="3"/>
+
+                    <!-- Уши -->
+
+                    <ellipse cx="99" cy="90" rx="11"
+                             ry="17" fill="url(#skin)"/>
+
+                    <ellipse cx="191" cy="90" rx="11"
+                             ry="17" fill="url(#skin)"/>
+
+                    <!-- Лицо -->
+
+                    <path d="M99 48 Q145 22 191 48
+                             L190 101 Q181 126 146 141
+                             Q110 128 100 101Z"
+                          fill="url(#skin)"
+                          stroke="#87646b" stroke-width="1.5"/>
+
+                    <!-- Тени лица -->
+
+                    <path d="M178 49 L191 54 L190 101
+                             Q181 127 146 141
+                             L167 117Z"
+                          fill="#a97d88" opacity=".42"/>
+
+                    <!-- Брови -->
+
+                    <path d="M109 73 L134 79
+                             M157 79 L182 73"
+                          stroke="#25212d"
+                          stroke-width="4"
+                          stroke-linecap="round"/>
+
+                    <!-- Глаза -->
+
+                    <path d="M107 84 Q119 77 136 87
+                             Q119 95 108 90Z"
+                          fill="#fff3ef"
+                          stroke="#31212d" stroke-width="2"/>
+
+                    <path d="M154 87 Q170 77 184 84
+                             L182 90 Q169 95 154 87Z"
+                          fill="#fff3ef"
+                          stroke="#31212d" stroke-width="2"/>
+
+                    <!-- Шаринган -->
+
+                    <g class="sharingan">
+
+                        <circle cx="123" cy="86" r="6"
+                                fill="url(#eyeRed)"/>
+
+                        <circle cx="168" cy="86" r="6"
+                                fill="url(#eyeRed)"/>
+
+                        <circle cx="123" cy="86" r="2.2"
+                                fill="#09040a"/>
+
+                        <circle cx="168" cy="86" r="2.2"
+                                fill="#09040a"/>
+
+                        <g fill="#09040a">
+
+                            <circle cx="123" cy="81" r="1.4"/>
+                            <circle cx="119" cy="89" r="1.4"/>
+                            <circle cx="127" cy="89" r="1.4"/>
+
+                            <circle cx="168" cy="81" r="1.4"/>
+                            <circle cx="164" cy="89" r="1.4"/>
+                            <circle cx="172" cy="89" r="1.4"/>
+
+                        </g>
+
+                    </g>
+
+                    <!-- Нос и рот -->
+
+                    <path d="M146 88 L141 105 L148 108"
+                          fill="none" stroke="#a47b7c"
+                          stroke-width="1.5"/>
+
+                    <path d="M133 120 Q146 124 157 119"
+                          fill="none" stroke="#784b55"
+                          stroke-width="2"/>
+
+                    <!-- Чёлка -->
+
+                    <path d="M88 51 Q97 12 145 15
+                             Q192 12 208 48
+                             L197 89 L185 62
+                             L174 101 L158 49
+                             L139 78 L132 43
+                             L106 105 L108 60
+                             L89 91Z"
+                          fill="url(#hair)"
+                          stroke="#11101c" stroke-width="2"/>
+
+                    <!-- Блики волос -->
+
+                    <path d="M95 48 Q120 23 139 24
+                             L116 66
+                             M150 24 Q176 22 194 43
+                             L187 57
+                             M159 35 L171 72"
+                          fill="none"
+                          stroke="#71718c"
+                          stroke-width="3"
+                          opacity=".45"/>
+
+                    <!-- Красная роза в руке -->
+
+                    <g transform="translate(63 272) rotate(-25)">
+
+                        <path d="M0 0 V-62"
+                              stroke="#55704f" stroke-width="4"/>
+
+                        <path d="M0 -22 Q-28 -44 -4 -38
+                                 M0 -34 Q24 -51 5 -48"
+                              fill="#527253"/>
+
+                        <circle cy="-65" r="18" fill="#720c28"/>
+
+                        <path d="M-17 -65 Q-8 -88 9 -78
+                                 Q27 -63 5 -49
+                                 Q-17 -49 -17 -65Z"
+                              fill="#b51d43"/>
+
+                        <path d="M-8 -72 Q13 -84 13 -64
+                                 Q4 -52 -7 -63Z"
+                              fill="#e83b60"/>
+
+                        <path d="M-3 -69 Q6 -74 7 -65
+                                 Q2 -60 -3 -69Z"
+                              fill="#780a28"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <!-- Реплики не являются частью персонажа -->
+
+            <aside class="dialogue">
+
+                <div class="dialogue-name">
+                    SASUKE UCHIHA
+                </div>
+
+                <div id="speech" aria-live="polite">
+                    Юляша, даже в самую холодную
+                    зиму твоя улыбка согревает меня.
+                </div>
+
+                <button class="dialogue-next" id="nextPhrase">
+                    Следующее послание →
+                </button>
+
+            </aside>
+
+            <div class="scene-caption">
+                THE WINTER OF LOVE
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ТАЙМЕР -->
+
+    <section class="countdown">
+
+        <div class="section-label">
+            02 — В ожидании чуда
+        </div>
+
+        <h2 class="section-title" id="countdownTitle">
+            До Нового года осталось
+        </h2>
+
+        <div class="clock">
+
+            <div class="clock-item">
+                <strong id="days">00</strong>
+                <small>ДНЕЙ</small>
+            </div>
+
+            <div class="clock-item">
+                <strong id="hours">00</strong>
+                <small>ЧАСОВ</small>
+            </div>
+
+            <div class="clock-item">
+                <strong id="minutes">00</strong>
+                <small>МИНУТ</small>
+            </div>
+
+            <div class="clock-item">
+                <strong id="seconds">00</strong>
+                <small>СЕКУНД</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- НОВОГОДНИЕ ПОСЛАНИЯ -->
+
+    <section class="cards">
+
+        <article class="card">
+            <div class="card-icon">❄️</div>
+
+            <h3>Зимняя сказка</h3>
+
+            <p>
+                Скоро наступит Новый год.
+                Пусть он принесёт тебе столько
+                счастья, сколько снежинок
+                падает этой зимой.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🎁</div>
+
+            <h3>Скоро приедет Настя</h3>
+
+            <p>
+                Юляша, уже совсем скоро
+                приедет Настя! Впереди столько
+                прекрасных встреч, улыбок
+                и новогодних приключений.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🌹</div>
+
+            <h3>Моё главное желание</h3>
+
+            <p>
+                Мне не нужны тысячи подарков.
+                Моё новогоднее желание —
+                чтобы ты была счастлива,
+                улыбалась и чувствовала себя любимой.
+            </p>
+        </article>
+
+    </section>
+
+    <!-- ИНТЕРАКТИВ -->
+
+    <section class="love-section" id="loveGame">
+
+        <div class="section-label">
+            03 — Самый важный вопрос
+        </div>
+
+        <div class="big-heart" id="bigHeart">♡</div>
+
+        <h2>Юляша, ты меня любишь?</h2>
+
+        <p>
+            Кажется, даже кнопки на этом сайте
+            немного влюблены...
+        </p>
+
+        <div class="button-zone" id="buttonZone">
+
+            <button id="yesBtn">
+                И я тебя люблю ♡
+            </button>
+
+            <button id="noBtn">
+                Нет
+            </button>
+
+        </div>
+
+        <div id="gameMessage" aria-live="polite">
+            Саске ждёт твоего ответа...
+        </div>
+
+        <button class="skip-answer" id="skipAnswer">
+            Пока не хочу отвечать
+        </button>
+
+    </section>
+
+    <!-- СЕКРЕТНОЕ ПИСЬМО -->
+
+    <section class="letter" id="letter" hidden>
+
+        <div class="letter-symbol">♥</div>
+
+        <div class="section-label">
+            A LETTER FOR YOU
+        </div>
+
+        <h2>Моя любимая Юляша</h2>
+
+        <p>
+            Я хочу попросить у тебя прощения.
+            Ты очень дорога мне, и мне жаль,
+            если я заставил тебя грустить.
+        </p>
+
+        <p>
+            Я люблю твою улыбку, твой смех,
+            твои глаза и все те маленькие
+            особенности, которые делают тебя
+            именно тобой.
+        </p>
+
+        <p>
+            Скоро приедет Настя, наступит Новый год,
+            повсюду будут красивые огоньки,
+            снег и праздничное настроение.
+            Я хочу, чтобы у тебя осталось
+            как можно больше счастливых воспоминаний.
+        </p>
+
+        <p>
+            <strong>
+                С наступающим Новым годом,
+                моя прекрасная Юляша.
+                Я тебя очень сильно люблю! ❤️
+            </strong>
+        </p>
+
+        <div class="signature">
+            Твой Максим ♡
+        </div>
+
+    </section>
+
+    <footer>
+        UCHIHA — NEW YEAR LOVE STORY<br>
+        СОЗДАНО С ЛЮБОВЬЮ ДЛЯ ЮЛЯШИ<br>
+        2026 — 2027
+    </footer>
+
+</main>
+
+<script>
+"use strict";
+
+// ========================================
+// 1. НОВОГОДНЯЯ ГИРЛЯНДА
+// ========================================
+
+const garland = document.getElementById("garland");
+
+const lightColors = [
+    "#ff345c",
+    "#ffd097",
+    "#ff7598",
+    "#fff0ce"
+];
+
+for (let i = 0; i < 36; i++) {
+    const bulb = document.createElement("span");
+
+    bulb.className = "bulb";
+
+    bulb.style.setProperty(
+        "--light",
+        lightColors[i % lightColors.length]
+    );
+
+    bulb.style.setProperty(
+        "--delay",
+        Math.random() * 3 + "s"
+    );
+
+    garland.appendChild(bulb);
+}
+
+// ========================================
+// 2. КОМПЛИМЕНТЫ САСКЕ
+// ========================================
+
+const phrases = [
+    "Юляша, даже в самую холодную зиму твоя улыбка согревает меня.",
+
+    "Хм... Даже мой Шаринган не способен увидеть кого-то прекраснее тебя.",
+
+    "Юляша, ты невероятно красивая. Никогда не сомневайся в этом.",
+
+    "Я не привык говорить о чувствах... Но ради тебя я готов попробовать.",
+
+    "Скоро приедет Настя! Надеюсь, вы замечательно проведёте время.",
+
+    "Совсем скоро Новый год. Загадай самое заветное желание.",
+
+    "Ты прекраснее всех новогодних огоньков вместе взятых.",
+
+    "Юляша, прости меня. Я очень дорожу тобой.",
+
+    "Даже в другом мире я бы хотел снова встретить тебя.",
+
+    "С наступающим Новым годом, Юляша. Ты заслуживаешь самого прекрасного.",
+
+    "Если бы мне подарили целую вселенную, я всё равно выбрал бы тебя."
+];
+
+let phraseIndex = 0;
+let voiceEnabled = false;
+let typingTimer;
+
+const speech = document.getElementById("speech");
+const voiceBtn = document.getElementById("voiceBtn");
+
+// Эффект печатающегося текста
+
+function typeText(text) {
+    clearInterval(typingTimer);
+
+    speech.textContent = "";
+
+    let index = 0;
+
+    typingTimer = setInterval(() => {
+        speech.textContent = text.slice(0, ++index);
+
+        if (index >= text.length) {
+            clearInterval(typingTimer);
+        }
+    }, 22);
+}
+
+// ========================================
+// 3. ГОЛОСОВОЕ СОПРОВОЖДЕНИЕ
+// ========================================
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "ru-RU";
+    utterance.rate = 0.88;
+    utterance.pitch = 0.8;
+    utterance.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const russianVoice =
+        voices.find(v =>
+            v.lang.startsWith("ru") &&
+            /pavel|dmitry|male/i.test(v.name)
+        )
+        ||
+        voices.find(v => v.lang.startsWith("ru"));
+
+    if (russianVoice) {
+        utterance.voice = russianVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function showPhrase() {
+    typeText(phrases[phraseIndex]);
+
+    if (voiceEnabled) {
+        speak(phrases[phraseIndex]);
+    }
+}
+
+function nextPhrase() {
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+
+    showPhrase();
+}
+
+document.getElementById("nextPhrase")
+    .addEventListener("click", nextPhrase);
+
+voiceBtn.addEventListener("click", () => {
+
+    if (!("speechSynthesis" in window)) {
+        voiceBtn.textContent = "Озвучка недоступна";
+        return;
+    }
+
+    voiceEnabled = !voiceEnabled;
+
+    if (voiceEnabled) {
+        voiceBtn.textContent = "Ⅱ Выключить голос";
+
+        speak(
+            "Юляша, я тебя очень люблю. " +
+            "Прости меня, пожалуйста. " +
+            "Ты невероятно красивая и особенная. " +
+            "Скоро приедет Настя, " +
+            "а затем наступит Новый год. " +
+            "Я желаю тебе огромного счастья."
+        );
+
+    } else {
+        window.speechSynthesis.cancel();
+
+        voiceBtn.textContent = "♡ Услышать признание";
+    }
+});
+
+setInterval(() => {
+    if (document.hidden) return;
+
+    if (
+        voiceEnabled &&
+        window.speechSynthesis.speaking
+    ) {
+        return;
+    }
+
+    nextPhrase();
+
+}, 8500);
+
+// ========================================
+// 4. ОБРАТНЫЙ ОТСЧЁТ ДО 2027 ГОДА
+// ========================================
+
+const newYear = new Date(2027, 0, 1, 0, 0, 0);
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const difference = Math.max(
+        0,
+        newYear.getTime() - now.getTime()
+    );
+
+    const total = Math.floor(difference / 1000);
+
+    const days = Math.floor(total / 86400);
+
+    const hours = Math.floor(total / 3600) % 24;
+
+    const minutes = Math.floor(total / 60) % 60;
+
+    const seconds = total % 60;
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+    if (difference === 0) {
+        document.getElementById("countdownTitle").textContent =
+            "С Новым 2027 годом, Юляша!";
+    }
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+// ========================================
+// 5. КРАСИВЫЙ СНЕГОПАД НА CANVAS
+// ========================================
+
+const canvas = document.getElementById("snow");
+
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let snowflakes = [];
+
+let width;
+let height;
+
+function resizeSnow() {
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    snowflakes = [];
+
+    const amount = width < 600 ? 55 : 130;
+
+    for (let i = 0; i < amount; i++) {
+
+        snowflakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: .7 + Math.random() * 2.8,
+            speed: .4 + Math.random() * 1.4,
+            opacity: .2 + Math.random() * .65,
+            phase: Math.random() * Math.PI * 2
+        });
+
+    }
+}
+
+function drawSnow() {
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (const flake of snowflakes) {
+
+        ctx.beginPath();
+
+        ctx.fillStyle =
+            `rgba(255,235,240,${flake.opacity})`;
+
+        ctx.arc(
+            flake.x,
+            flake.y,
+            flake.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        if (!reducedMotion) {
+            flake.y += flake.speed;
+
+            flake.phase += .012;
+
+            flake.x += Math.sin(flake.phase) * .5;
+        }
+
+        if (flake.y > height + 10) {
+            flake.y = -10;
+            flake.x = Math.random() * width;
+        }
+
+        if (flake.x > width + 10) {
+            flake.x = -10;
+        }
+
+        if (flake.x < -10) {
+            flake.x = width + 10;
+        }
+    }
+
+    if (!reducedMotion) {
+        requestAnimationFrame(drawSnow);
+    }
+}
+
+resizeSnow();
+
+drawSnow();
+
+window.addEventListener("resize", () => {
+    resizeSnow();
+
+    if (reducedMotion) drawSnow();
+});
+
+// ========================================
+// 6. ВЗРЫВ СЕРДЕЧЕК
+// ========================================
+
+function heartExplosion(x, y, amount = 30) {
+
+    if (reducedMotion) amount = 5;
+
+    const colors = [
+        "#ff416d",
+        "#ff9bb5",
+        "#e82146",
+        "#ffd8de",
+        "#edbb92"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "flying-heart";
+
+        heart.textContent =
+            Math.random() > .4 ? "♥" : "♡";
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 50 + Math.random() * 250;
+
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        heart.style.fontSize =
+            14 + Math.random() * 30 + "px";
+
+        heart.style.setProperty(
+            "--dx",
+            Math.cos(angle) * distance + "px"
+        );
+
+        heart.style.setProperty(
+            "--dy",
+            Math.sin(angle) * distance + "px"
+        );
+
+        heart.style.setProperty(
+            "--rotate",
+            Math.random() * 180 - 90 + "deg"
+        );
+
+        heart.style.setProperty(
+            "--heartColor",
+            colors[Math.floor(Math.random() * colors.length)]
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1900);
+    }
+}
+
+// ========================================
+// 7. УБЕГАЮЩАЯ КНОПКА
+// ========================================
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const zone = document.getElementById("buttonZone");
+
+const gameMessage =
+    document.getElementById("gameMessage");
+
+let attempts = 0;
+let answered = false;
+
+const noMessages = [
+    "Ой, кнопка убежала! ♡",
+    "Саске использовал технику перемещения!",
+    "Кажется, кнопка немного стесняется...",
+    "Шаринган активирован!",
+    "Даже кнопка хочет подарить тебе сердечко!",
+    "С Новым годом, Юляша! ♡"
+];
+
+function escapeButton(event) {
+
+    if (answered) return;
+
+    if (event.cancelable) {
+        event.preventDefault();
+    }
+
+    const oldRect = noBtn.getBoundingClientRect();
+
+    const maxX = Math.max(
+        0, zone.clientWidth - noBtn.offsetWidth
+    );
+
+    const minY = 95;
+
+    const maxY = Math.max(
+        minY, zone.clientHeight - noBtn.offsetHeight
+    );
+
+    let x = Math.random() * maxX;
+
+    let y = minY + Math.random() * (maxY - minY);
+
+    const localX =
+        oldRect.left - zone.getBoundingClientRect().left;
+
+    // Не оставляем кнопку на прежнем месте
+
+    if (Math.abs(x - localX) < 70) {
+        x = localX < maxX / 2 ? maxX : 0;
+    }
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    gameMessage.textContent =
+        noMessages[attempts % noMessages.length];
+
+    attempts++;
+
+    heartExplosion(
+        oldRect.left + oldRect.width / 2,
+        oldRect.top + oldRect.height / 2,
+        9
+    );
+}
+
+noBtn.addEventListener("mouseenter", escapeButton);
+
+noBtn.addEventListener("pointerdown", escapeButton);
+
+noBtn.addEventListener("click", escapeButton);
+
+window.addEventListener("resize", () => {
+
+    noBtn.style.left = "calc(50% - 45px)";
+    noBtn.style.top = "100px";
+
+});
+
+// ========================================
+// 8. СЕКРЕТНАЯ КОНЦОВКА
+// ========================================
+
+yesBtn.addEventListener("click", () => {
+
+    if (answered) return;
+
+    answered = true;
+
+    const rect = yesBtn.getBoundingClientRect();
+
+    document.getElementById("bigHeart").textContent = "♥";
+
+    gameMessage.textContent =
+        "Юляша, ты сделала этот мир ещё прекраснее!";
+
+    yesBtn.textContent = "Люблю тебя бесконечно ♡";
+
+    noBtn.hidden = true;
+
+    document.getElementById("skipAnswer").hidden = true;
+
+    const letter = document.getElementById("letter");
+
+    letter.hidden = false;
+
+    for (let i = 0; i < 5; i++) {
+
+        setTimeout(() => {
+
+            heartExplosion(
+                rect.left + rect.width / 2,
+                rect.top + rect.height / 2,
+                35
+            );
+
+        }, i * 220);
+
+    }
+
+    if (voiceEnabled) {
+
+        speak(
+            "Юляша, я тебя очень сильно люблю. " +
+            "Спасибо за твою улыбку. " +
+            "С наступающим Новым годом, моя прекрасная."
+        );
+
+    }
+
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "center"
+        });
+    }, 1400);
+
+});
+
+// Возможность не отвечать
+
+document.getElementById("skipAnswer")
+    .addEventListener("click", () => {
+
+        answered = true;
+
+        gameMessage.textContent =
+            "Всё хорошо. Пусть у тебя будет прекрасный день, Юляша. ♡";
+
+        yesBtn.disabled = true;
+        noBtn.hidden = true;
+
+        document.getElementById("skipAnswer").hidden = true;
+    });
+
+document.getElementById("surpriseBtn")
+    .addEventListener("click", () => {
+
+        document.getElementById("loveGame")
+            .scrollIntoView({
+                behavior: reducedMotion ? "auto" : "smooth"
+            });
+
+    });
+
+</script>
+
+</body>
+</html>
